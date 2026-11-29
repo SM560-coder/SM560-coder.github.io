@@ -1,9 +1,8 @@
 * { box-sizing: border-box; }
 :root {
-  --brick: #713a35;
-  --brick-dark: #65332f;
-  --ink: #f1d9cc;
-  --muted: #d7b9ab;
+  --brick: #e9e2d7;
+  --ink: #3c2f90;
+  --muted: #6759a0;
   --line: rgba(246, 220, 205, .76);
   --font-body: "Inter", Arial, sans-serif;
   --font-display: "Barlow Condensed", Impact, sans-serif;
@@ -14,8 +13,8 @@ body { font-family: var(--font-body); }
   min-height: 100vh; overflow: hidden; position: relative;
   padding: 30px 4vw 26px;
   background:
-    radial-gradient(ellipse at 50% 50%, rgba(255,220,205,.045), transparent 60%),
-    linear-gradient(110deg, var(--brick-dark), var(--brick) 48%, #713b36);
+    radial-gradient(ellipse at 50% 50%, rgba(233,226,215), transparent 60%),
+    linear-gradient(110deg, var(--brick-dark), var(--brick) 48%, #e9e2d7);
 }
 .page-heading { text-align: center; position: relative; z-index: 2; }
 .eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 9px; margin: 0 0 5px; color: var(--muted); }
