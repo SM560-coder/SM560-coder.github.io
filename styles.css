@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+:root {
+  --brick: #713a35;
+  --brick-dark: #65332f;
+  --ink: #f1d9cc;
+  --muted: #d7b9ab;
+  --line: rgba(246, 220, 205, .76);
+  --font-body: "Inter", Arial, sans-serif;
+  --font-display: "Barlow Condensed", Impact, sans-serif;
+}
+html, body { margin: 0; min-height: 100%; background: var(--brick); color: var(--ink); }
+body { font-family: var(--font-body); }
+.timeline-page {
+  min-height: 100vh; overflow: hidden; position: relative;
+  padding: 30px 4vw 26px;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(255,220,205,.045), transparent 60%),
+    linear-gradient(110deg, var(--brick-dark), var(--brick) 48%, #713b36);
+}
+.page-heading { text-align: center; position: relative; z-index: 2; }
+.eyebrow { text-transform: uppercase; letter-spacing: .2em; font-size: 9px; margin: 0 0 5px; color: var(--muted); }
+h1 { font: 600 clamp(23px, 3vw, 38px)/.95 var(--font-display); text-transform: uppercase; letter-spacing: .045em; margin: 0; }
+.subheading { margin: 7px 0 0; text-transform: uppercase; letter-spacing: .12em; font-size: 8px; color: var(--muted); }
+.timeline { height: 570px; max-width: 1500px; margin: 0 auto; position: relative; }
+.timeline-track {
+  position: absolute; left: 0; right: 0; top: 235px; height: 18px;
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+  background: repeating-linear-gradient(90deg, transparent 0 5px, var(--line) 5px 6px, transparent 6px 10px);
+  opacity: .8;
+}
+.timeline-track:after { content: ""; position: absolute; left: 0; right: 0; top: 6px; border-top: 1px solid var(--line); }
+.year-label { position: absolute; top: 259px; font: 600 14px var(--font-display); }
+.year-2005 { left: 1%; } .year-2010 { left: 25%; } .year-2015 { left: 48%; }
+.year-2020 { left: 72%; } .year-2025 { right: 1%; }
+.milestone { position: absolute; left: var(--x); top: var(--y); width: 126px; transform: translateX(-50%); text-align: left; }
+.milestone:after { content: ""; position: absolute; left: 50%; width: 1px; background: var(--line); opacity: .85; }
+.milestone.top:after { top: 105px; height: 125px; }
+.milestone.bottom:after { bottom: calc(100% + 2px); height: 30px; }
+.milestone.bottom { top: var(--y); }
+.art { width: 82px; height: 76px; margin: 0 auto 8px; position: relative; color: var(--ink); opacity: .9; }
+.art:before, .art:after, .art span, .art i { content: ""; position: absolute; display: block; }
+.art-fan { border: 1px solid var(--line); border-radius: 3px; width: 66px; height: 66px; transform: rotate(-3deg); }
+.art-fan:before { inset: 7px; border: 1px solid var(--line); border-radius: 50%; }
+.art-fan:after { inset: 17px; border: 1px solid var(--line); border-radius: 50%; }
+.art-fan i { inset: 8px; border-radius: 50%; background: repeating-conic-gradient(from 10deg, transparent 0 18deg, var(--line) 19deg 20deg, transparent 21deg 45deg); }
+.art-cube { width: 65px; height: 58px; margin-top: 9px; transform: skewY(-25deg) rotate(25deg); border: 1px solid var(--line); }
+.art-cube:before { inset: 7px; border: 1px dashed var(--line); }
+.art-cube span { top: -10px; left: 9px; width: 65px; height: 10px; border: 1px solid var(--line); transform: skewX(-45deg); }
+.art-device { width: 85px; height: 52px; margin-top: 12px; border: 1px solid var(--line); border-radius: 8px; transform: rotate(-18deg) skewX(-8deg); }
+.art-device:before { inset: 6px; border: 1px solid var(--line); border-radius: 5px; }
+.art-device:after { width: 31px; height: 31px; left: 10px; top: 9px; border: 1px solid var(--line); border-radius: 50%; box-shadow: 42px 0 0 -7px transparent, 42px 0 0 -6px var(--brick), 42px 0 0 -5px var(--line); }
+.art-block { width: 64px; height: 64px; border: 1px solid var(--line); transform: rotate(30deg) skew(-8deg,-8deg); background: repeating-linear-gradient(0deg, transparent 0 7px, rgba(241,217,204,.35) 7px 8px), repeating-linear-gradient(90deg, transparent 0 7px, rgba(241,217,204,.35) 7px 8px); }
+.date { display: inline-block; border: 1px solid var(--line); border-radius: 10px; padding: 2px 8px; font-size: 8px; font-weight: 600; letter-spacing: .04em; }
+.milestone h2 { font: 600 12px/1.1 var(--font-display); text-transform: uppercase; margin: 6px 0 4px; letter-spacing: .035em; }
+.milestone p { color: var(--muted); font-size: 8px; line-height: 1.45; margin: 0; }
+.bottom .art { margin-bottom: 8px; }
+.brand { display: flex; justify-content: center; align-items: center; gap: 8px; margin-top: -3px; color: var(--ink); }
+.brand-mark { font-size: 22px; border: 1px solid var(--line); width: 24px; height: 24px; display: grid; place-items: center; }
+.brand-name { font: 600 17px var(--font-display); letter-spacing: .08em; }
+.brand small { display: block; font-size: 6px; letter-spacing: .16em; align-self: end; margin: 0 0 2px -5px; color: var(--muted); }
+@media (max-width: 760px) {
+  .timeline-page { padding: 26px 20px; }
+  .timeline { height: auto; margin: 35px auto 25px; padding-left: 27px; }
+  .timeline-track { left: 8px; right: auto; top: 0; bottom: 0; width: 13px; height: auto; border: 0; border-left: 1px solid var(--line); border-right: 1px solid var(--line); background: repeating-linear-gradient(180deg, transparent 0 5px, var(--line) 5px 6px, transparent 6px 10px); }
+  .timeline-track:after { top: 0; bottom: 0; left: 5px; right: auto; border: 0; border-left: 1px solid var(--line); }
+  .year-label { display: none; }
+  .milestone, .milestone.bottom { position: relative; left: auto !important; top: auto !important; transform: none; width: 100%; min-height: 118px; padding: 0 0 26px 95px; margin: 0; }
+  .milestone:after, .milestone.top:after, .milestone.bottom:after { left: -19px; top: 34px; width: 27px; height: 1px; }
+  .art, .bottom .art { position: absolute; left: 0; top: 0; width: 70px; height: 64px; margin: 0; }
+  .milestone h2 { font-size: 15px; }
+  .milestone p { font-size: 10px; max-width: 360px; }
+  .date { font-size: 9px; }
+  .brand { margin-top: 10px; }
+}
